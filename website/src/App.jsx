@@ -315,7 +315,7 @@ export default function App() {
         <SectionHeader
           kicker="Real Demo Preview"
           title="Watch the actual MediApp mobile app and admin panel in action."
-          text="The website now uses frames captured from your provided demos, plus playable videos for FYP presentation."
+          text="Real screens and short demo videos from the MediApp mobile app and the pharmacy admin panel."
         />
         <div className="videoGrid">
           {demoVideos.map((video) => (
