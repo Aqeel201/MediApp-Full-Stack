@@ -4,6 +4,7 @@ require('dotenv').config();
 const { MongoClient, ObjectId } = require('mongodb');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
+const addDemoMedicines = require('./add-demo-medicines');
 async function seedDemo(db) {
   for (const k of ['categories','medicines','orders','inpersonsales','transactions','feedbacks','chatmessages','medicinereminders','carts']) await db.collection(k).deleteMany({});
   await db.collection('users').deleteMany({ role: 'user' });
@@ -33,6 +34,7 @@ async function seedDemo(db) {
     M('Nux Vomica Syrup','BM (Private) Ltd','Homeopathy','Syrup',380,6,12,'1 teaspoon twice daily','/assets/demo/homeopathic.png','Homeopathic syrup for indigestion and acidity.'),
   ];
   await db.collection('medicines').insertMany(meds);
+  const catalog = await addDemoMedicines(db); // ~140 well-known Pakistani brands with images
   const people = [['Ali','Raza','Satellite Town, Skardu'],['Sara','Khan','F-10 Markaz, Islamabad'],['Hamza','Iqbal','Gulberg III, Lahore'],['Ayesha','Noor','Hussainabad, Skardu'],['Bilal','Ahmed','Saddar, Rawalpindi'],['Fatima','Zahra','Johar Town, Lahore']];
   const users = people.map(([f,l,a],i) => ({ _id: new ObjectId(), id: 'demo-user-'+(i+1), firstName: f, lastName: l, email: (f+'.'+l).toLowerCase()+'@example.com', password: bcrypt.hashSync('demo1234',10), role:'user', CNICNo:'', phone:'0300-0000'+String(100+i), address:a, dob:'', profileImage:null, createdAt: new Date(now - (20-i*3)*day), __v:0 }));
   await db.collection('users').insertMany(users);
@@ -67,7 +69,7 @@ async function seedDemo(db) {
     { sender:'admin', receiver: users[0].id, type:'text', content:'Walaikum Salam! Yes, it is in stock. You can order it from the app.', timestamp:new Date(now-45*60e3) },
     { sender: users[0].id, receiver:'admin', type:'text', content:'Great, placing the order now. Thank you!', timestamp:new Date(now-40*60e3) },
   ]);
-  console.log('Demo data seeded:', meds.length, 'medicines,', users.length, 'customers,', orders.length, 'orders');
+  console.log('Demo data seeded:', meds.length + catalog.inserted, 'medicines,', users.length, 'customers,', orders.length, 'orders');
 }
 
 module.exports = seedDemo;

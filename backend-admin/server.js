@@ -2283,6 +2283,9 @@ async function startup() {
     try {
       const db = mongoose.connection.db;
       if ((await db.collection('medicines').countDocuments()) === 0) await require('./scripts/seed-demo')(db);
+      // Add any missing medicines from the demo catalog (insert-only, keeps admin edits).
+      const r = await require('./scripts/add-demo-medicines')(db, { insertOnly: true });
+      if (r.inserted) console.log('Demo catalog: added', r.inserted, 'medicines');
     } catch (e) { console.error('Demo seed failed:', e.message); }
   }
 
