@@ -118,7 +118,7 @@ npm run build               # static build in dist/
 
 ## Demo videos
 
-Short screen recordings of the website, the admin panel and the mobile app, plus a combined walkthrough, are in [`docs/videos`](docs/videos) and attached to the [v1.0.0 release](https://github.com/Aqeel201/MediApp-Full-Stack/releases/tag/v1.0.0).
+Short screen recordings of the website and the mobile app, plus a combined walkthrough, are in [`docs/videos`](docs/videos) and attached to the [v1.0.0 release](https://github.com/Aqeel201/MediApp-Full-Stack/releases/tag/v1.0.0).
 
 ## Older repositories
 
