@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Runtime data (never commit user data)
+backups/
+logs/
+*.log
+public/uploads/
+public/Uploads/
+frontend/public/uploads/
+
+# Tooling
+.expo/
+.DS_Store
