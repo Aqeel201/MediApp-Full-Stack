@@ -10,97 +10,17 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="/css/custom.css">
-  <style>
-    /* Custom Styles */
-    :root {
-      --primary-color: #3f51b5;
-      --secondary-color: #2c3e50;
-      --accent-color: #4CAF50;
-    }
-    .brand-link {
-      transition: all 0.3s ease;
-      border-bottom: 2px solid rgba(255,255,255,0.1);
-    }
-    .brand-link img {
-      width: 40px;
-      height: 40px;
-      margin-right: 10px;
-      filter: drop-shadow(0 0 2px rgba(255,255,255,0.5));
-    }
-    .main-sidebar {
-      background: var(--secondary-color) !important;
-      transition: transform 0.3s ease-in-out;
-    }
-    .nav-item > .nav-link {
-      transition: all 0.2s ease;
-      border-radius: 5px;
-      margin: 2px 10px;
-      position: relative;
-    }
-    .nav-item > .nav-link:hover {
-      transform: translateX(5px);
-      background: rgba(255,255,255,0.05);
-      border-left: 3px solid var(--accent-color);
-    }
-    .nav-item > .nav-link.active {
-      background: linear-gradient(90deg, var(--primary-color), rgba(63,81,181,0.5));
-      border-left: 3px solid var(--accent-color);
-    }
-    .navbar {
-      background: linear-gradient(135deg, var(--primary-color), #2c387e);
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    .content-wrapper {
-      background: #f8f9fa;
-      animation: fadeIn 0.5s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
-      background-color: rgba(255,255,255,0.1);
-    }
-    .user-panel {
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      padding: 15px;
-      text-align: center;
-    }
-    .user-panel img {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      border: 3px solid var(--accent-color);
-      box-shadow: 0 0 10px rgba(76,175,80,0.3);
-      object-fit: cover;
-    }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(255,255,255,0.1);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--primary-color);
-      border-radius: 4px;
-    }
-    /* Dark Mode Toggle */
-    .dark-mode-toggle {
-      margin-left: 10px;
-    }
-    .dark-mode-toggle .custom-control-input:checked ~ .custom-control-label::before {
-      background-color: #4CAF50;
-      border-color: #4CAF50;
-    }
-  </style>
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- MediApp admin theme (layout, sidebar, cards, tables, forms) -->
+  <link rel="stylesheet" href="/css/mediapp-theme.css?v=2">
 </head>
-<body class="hold-transition sidebar-mini layout-fixed <%= settings.darkMode ? 'dark-mode' : '' %>">
+<body class="hold-transition sidebar-mini layout-fixed mediapp-theme <%= settings.darkMode ? 'dark-mode' : '' %>">
 <div class="wrapper">
   <!-- Navbar -->
-  <nav class="main-header navbar navbar-expand navbar-dark">
+  <nav class="main-header navbar navbar-expand navbar-light mp-topbar">
     <ul class="navbar-nav">
       <li class="nav-item">
         <a class="nav-link" data-widget="pushmenu" href="#" role="button">
@@ -122,22 +42,24 @@
             else if (currentPath === '/admin/settings') screenName = "Settings";
             else if (currentPath === '/admin/feedback') screenName = "User Feedback"; // Added User Feedback
             else if (currentPath === '/admin/chat') screenName = "Chat"; // Added Chat
+            else if (currentPath === '/admin/medicine-alerts') screenName = "Medicine Alerts";
+            else if (currentPath === '/admin/add-category') screenName = "Add Category";
 
 
           }
         %>
-        <a href="<%= typeof currentPath !== 'undefined' && currentPath ? currentPath + '?token=' + token : '/admin/dashboard?token=' + token %>" class="nav-link"><%= screenName %></a>
+        <a href="<%= typeof currentPath !== 'undefined' && currentPath ? currentPath + '?token=' + token : '/admin/dashboard?token=' + token %>" class="nav-link mp-page-title"><span class="mp-crumb">Admin</span><i class="fas fa-chevron-right mp-crumb-sep"></i><%= screenName %></a>
       </li>
     </ul>
     <!-- Right navbar -->
     <ul class="navbar-nav ml-auto">
       <!-- Live Time Display -->
       <li class="nav-item">
-        <a class="nav-link" href="#"><i class="far fa-clock"></i> <span id="liveTime"></span></a>
+        <a class="nav-link mp-chip d-none d-md-flex" href="#"><i class="far fa-clock"></i> <span id="liveTime"></span></a>
       </li>    
       <!-- Fullscreen -->
       <li class="nav-item">
-        <a class="nav-link" data-widget="pushmenu" href="#" role="button">
+        <a class="nav-link d-none d-sm-block" data-widget="fullscreen" href="#" role="button" title="Fullscreen">
           <i class="fas fa-expand-arrows-alt"></i>
         </a>
       </li>
@@ -206,40 +128,39 @@
       </li>
       <!-- Logout -->
       <li class="nav-item">
-        <a class="nav-link" href="#" id="logoutBtn">
-          <i class="fas fa-sign-out-alt"></i> Logout
+        <a class="nav-link mp-logout" href="#" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> <span class="d-none d-md-inline">Logout</span>
         </a>
       </li>
     </ul>
   </nav>
   
   <!-- Main Sidebar Container -->
-  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <aside class="main-sidebar sidebar-dark-primary mp-sidebar">
     <!-- Brand Logo -->
-    <a href="/admin/dashboard?token=<%= token %>" class="brand-link text-center">
-      <img src="/assets/Logo.png" alt="MediApp Logo" class="brand-image img-circle elevation-3">
-      <span class="brand-text font-weight-light" style="font-size: 1.4rem; letter-spacing: 1px;">MediApp</span>
+    <a href="/admin/dashboard?token=<%= token %>" class="brand-link mp-brand">
+      <span class="mp-brand-mark"><img src="/assets/Logo.png" alt="MediApp Logo"></span>
+      <span class="brand-text">MediApp <small>Admin</small></span>
     </a>
     <!-- User Panel -->
-    <div class="user-panel">
+    <div class="user-panel mp-user">
       <div class="image">
         <% if (user && user.profileImage && user.profileImage.trim() !== '') { %>
-          <img src="/uploads/Profile/<%= user.profileImage %>" class="img-circle elevation-2" alt="User Profile Image">
+          <img src="/uploads/Profile/<%= user.profileImage %>" class="img-circle" alt="User Profile Image">
         <% } else { %>
-          <img src="/assets/default-profile.jpg" class="img-circle elevation-2" alt="Default Profile Image">
+          <img src="/assets/default-profile.jpg" class="img-circle" alt="Default Profile Image">
         <% } %>
       </div>
-      <div class="info mt-2">
-        <p class="mb-0 text-white" style="font-weight: 500;">
-          <%= user ? `${user.firstName} ${user.lastName}` : 'Admin User' %>
-        </p>
-        <small class="text-muted">Administrator</small>
+      <div class="info">
+        <p class="mb-0 mp-user-name"><%= user ? `${user.firstName} ${user.lastName}` : 'Admin User' %></p>
+        <small class="mp-user-role"><span class="mp-dot"></span> Administrator</small>
       </div>
     </div>
     <!-- Sidebar Menu -->
     <div class="sidebar">
       <nav class="mt-2">
-        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+        <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
+          <li class="nav-header">MAIN</li>
           <!-- Dashboard -->
           <li class="nav-item">
             <a href="/admin/dashboard?token=<%= token %>" class="nav-link <%= typeof currentPath !== 'undefined' && currentPath === '/admin/dashboard' ? 'active' : '' %>">
@@ -252,7 +173,7 @@
             <a href="#" class="nav-link">
               <i class="nav-icon fas fa-pills"></i>
               <p>
-                Medicines Management
+                Medicines
                 <i class="right fas fa-angle-left"></i>
               </p>
             </a>
@@ -277,6 +198,7 @@
               </li>
             </ul>
           </li>
+          <li class="nav-header">SALES</li>
           <!-- Orders -->
           <li class="nav-item">
             <a href="/admin/orders?token=<%= token %>" class="nav-link <%= typeof currentPath !== 'undefined' && currentPath === '/admin/orders' ? 'active' : '' %>">
@@ -305,6 +227,7 @@
               <p>Purchase History</p>
             </a>
           </li>
+          <li class="nav-header">PEOPLE</li>
           <!-- Users Management -->
           <li class="nav-item">
             <a href="/admin/users?token=<%= token %>" class="nav-link <%= typeof currentPath !== 'undefined' && currentPath === '/admin/users' ? 'active' : '' %>">
@@ -326,6 +249,7 @@
               <p>User Feedback</p>
             </a>
           </li>
+          <li class="nav-header">SYSTEM</li>
           <!-- Settings -->
           <li class="nav-item">
             <a href="/admin/settings?token=<%= token %>" class="nav-link <%= typeof currentPath !== 'undefined' && currentPath === '/admin/settings' ? 'active' : '' %>">

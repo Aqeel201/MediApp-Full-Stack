@@ -26,71 +26,73 @@
 <div class="container-fluid mt-4 p-0" style="max-width: 1500px;">
   <!-- Header Section -->
   <section class="content-header mb-4">
-    <div class="container-fluid">
-      <div class="row mb-2">
-        <div class="col-sm-6">
-          <h1 class="text-dark font-weight-bold">
-            <i class="fas fa-tachometer-alt mr-2"></i> Insights Dashboard
-          </h1>
-        </div>
-      </div>
-    </div>
+    <h1>Insights Dashboard</h1>
+    <p class="text-muted mb-0 mt-1">Stock, orders and sales at a glance</p>
   </section>
 
   <!-- Key Metrics Row -->
-  <div class="row mb-5">
-    <div class="col-md-6 col-lg-3 mb-4">
-      <div class="card shadow-md hover-card bg-white rounded-lg border-light">
-        <div class="card-body d-flex flex-column align-items-center text-center p-4">
-          <div class="metric-icon mb-3">
-            <i class="fas fa-prescription-bottle fa-3x text-primary"></i>
+  <div class="row mb-2">
+    <div class="col-sm-6 col-xl-3 mb-4">
+      <div class="card mp-stat h-100 mb-0">
+        <div class="card-body">
+          <div class="mp-stat-row">
+            <div class="mp-stat-icon blue"><i class="fas fa-prescription-bottle"></i></div>
+            <div>
+              <p class="mp-stat-label">Total Medicines</p>
+              <h3 class="mp-stat-value"><%= medicineCount %></h3>
+            </div>
           </div>
-          <h5 class="card-title text-muted mb-1">Total Medicines</h5>
-          <h3 class="card-text font-weight-bold text-primary mb-2"><%= medicineCount %></h3>
-          <a href="/admin/medicines?token=<%= token %>" class="btn btn-link text-primary p-0 mt-auto">View <i class="fas fa-arrow-right"></i></a>
+            <a href="/admin/medicines?token=<%= token %>" class="mp-stat-link">View details <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
-    <div class="col-md-6 col-lg-3 mb-4">
-      <div class="card shadow-md hover-card bg-white rounded-lg border-light">
-        <div class="card-body d-flex flex-column align-items-center text-center p-4">
-          <div class="metric-icon mb-3">
-            <i class="fas fa-users fa-3x text-success"></i>
+    <div class="col-sm-6 col-xl-3 mb-4">
+      <div class="card mp-stat h-100 mb-0">
+        <div class="card-body">
+          <div class="mp-stat-row">
+            <div class="mp-stat-icon green"><i class="fas fa-users"></i></div>
+            <div>
+              <p class="mp-stat-label">Total Users</p>
+              <h3 class="mp-stat-value"><%= userCount %></h3>
+            </div>
           </div>
-          <h5 class="card-title text-muted mb-1">Total Users</h5>
-          <h3 class="card-text font-weight-bold text-success mb-2"><%= userCount %></h3>
-          <a href="/admin/users?token=<%= token %>" class="btn btn-link text-success p-0 mt-auto">View <i class="fas fa-arrow-right"></i></a>
+            <a href="/admin/users?token=<%= token %>" class="mp-stat-link">View details <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
-    <div class="col-md-6 col-lg-3 mb-4">
-      <div class="card shadow-md hover-card bg-white rounded-lg border-light">
-        <div class="card-body d-flex flex-column align-items-center text-center p-4">
-          <div class="metric-icon mb-3">
-            <i class="fas fa-exclamation-triangle fa-3x text-danger"></i>
+    <div class="col-sm-6 col-xl-3 mb-4">
+      <div class="card mp-stat h-100 mb-0">
+        <div class="card-body">
+          <div class="mp-stat-row">
+            <div class="mp-stat-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+            <div>
+              <p class="mp-stat-label">Medicine Alerts</p>
+              <h3 class="mp-stat-value"><%= totalAlerts %></h3>
+            </div>
           </div>
-          <h5 class="card-title text-muted mb-1">Medicine Alerts</h5>
-          <h3 class="card-text font-weight-bold text-danger mb-2"><%= totalAlerts %></h3>
-          <a href="/admin/medicine-alerts?token=<%= token %>" class="btn btn-link text-danger p-0 mt-auto">View <i class="fas fa-arrow-right"></i></a>
+            <a href="/admin/medicine-alerts?token=<%= token %>" class="mp-stat-link">View details <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
-    <div class="col-md-6 col-lg-3 mb-4">
-      <div class="card shadow-md hover-card bg-white rounded-lg border-light clickable-card" id="totalSalesCard">
-        <div class="card-body d-flex flex-column align-items-center text-center p-4">
-          <div class="metric-icon mb-3">
-            <i class="fas fa-dollar-sign fa-3x text-warning"></i>
+    <div class="col-sm-6 col-xl-3 mb-4">
+      <div class="card mp-stat h-100 mb-0 clickable-card" id="totalSalesCard">
+        <div class="card-body">
+          <div class="mp-stat-row">
+            <div class="mp-stat-icon amber"><i class="fas fa-coins"></i></div>
+            <div>
+              <p class="mp-stat-label">Total Sales</p>
+              <h3 class="mp-stat-value">Rs <%= totalSales %></h3>
+            </div>
           </div>
-          <h5 class="card-title text-muted mb-1">Total Sales</h5>
-          <h3 class="card-text font-weight-bold text-warning mb-2">Rs <%= totalSales %></h3>
+            <span class="mp-stat-link">Click for breakdown <i class="fas fa-chart-pie"></i></span>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Graphs Row -->
-  <div class="row mb-5">
-    <div class="col-md-6 mb-4">
+  <div class="row mb-2">
+    <div class="col-lg-6 mb-4">
       <div class="card shadow-lg bg-white rounded-lg overflow-hidden">
         <div class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
           <h5 class="mb-0"><i class="fas fa-chart-pie mr-2"></i> Sales & Profit</h5>
@@ -99,11 +101,11 @@
           </button>
         </div>
         <div class="card-body collapse show p-4" id="salesProfitChartCollapse">
-          <canvas id="salesProfitChart" height="250"></canvas>
+          <div style="position:relative;height:300px"><canvas id="salesProfitChart"></canvas></div>
         </div>
       </div>
     </div>
-    <div class="col-md-6 mb-4">
+    <div class="col-lg-6 mb-4">
       <div class="card shadow-lg bg-white rounded-lg overflow-hidden">
         <div class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
           <h5 class="mb-0"><i class="fas fa-chart-bar mr-2"></i> Purchase History (Last 5)</h5>
@@ -112,7 +114,7 @@
           </button>
         </div>
         <div class="card-body collapse show p-4" id="purchaseHistoryChartCollapse">
-          <canvas id="purchaseHistoryChart" height="250"></canvas>
+          <div style="position:relative;height:300px"><canvas id="purchaseHistoryChart"></canvas></div>
         </div>
       </div>
     </div>
@@ -124,14 +126,14 @@
       <h5 class="mb-0"><i class="fas fa-chart-line mr-2"></i> Sales & Profit Reports</h5>
     </div>
     <div class="card-body p-4">
-      <div class="report-tabs mb-4 d-flex flex-wrap justify-content-center">
+      <div class="report-tabs mb-4">
         <button class="report-tab active" data-period="daily">Daily</button>
         <button class="report-tab" data-period="weekly">7 Days</button>
         <button class="report-tab" data-period="fortnightly">15 Days</button>
         <button class="report-tab" data-period="monthly">Monthly</button>
         <button class="report-tab" data-period="yearly">Yearly</button>
       </div>
-      <div class="row justify-content-center" id="reportCards"></div>
+      <div class="row" id="reportCards"></div>
     </div>
   </div>
 
@@ -582,16 +584,19 @@
   document.addEventListener('DOMContentLoaded', () => {
     // Register the datalabels plugin
     Chart.register(window.ChartDataLabels);
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    Chart.defaults.color = '#64748b';
+    Chart.defaults.maintainAspectRatio = false;
 
     // Sales & Profit Pie Chart
     const salesProfitCtx = document.getElementById('salesProfitChart').getContext('2d');
     new Chart(salesProfitCtx, {
-      type: 'pie',
+      type: 'doughnut',
       data: {
         labels: ['Total Sales', 'Total Profit'],
         datasets: [{
           data: [<%= totalSales %>, <%= totalProfit %>],
-          backgroundColor: ['#3b82f6', '#22c55e'],
+          backgroundColor: ['#2563eb', '#16a34a'],
           borderWidth: 3,
           borderColor: '#ffffff',
           hoverOffset: 20
@@ -743,27 +748,42 @@
       }[period];
 
       reportCards.innerHTML = `
-        <div class="col-md-4 mb-4">
-          <div class="card shadow-sm bg-white rounded-lg text-center border-light hover-card">
-            <div class="card-body p-4">
-              <h5 class="card-title text-gray-600 font-weight-bold">Total Sales (PKR)</h5>
-              <p class="price font-size-lg text-primary">Rs ${totals.sales.toFixed(2)}</p>
+        <div class="col-md-4 mb-3">
+          <div class="card mp-stat h-100 mb-0 shadow-none">
+            <div class="card-body">
+              <div class="mp-stat-row">
+                <div class="mp-stat-icon blue"><i class="fas fa-wallet"></i></div>
+                <div>
+                  <p class="mp-stat-label">Total Sales (PKR)</p>
+                  <h3 class="mp-stat-value">Rs ${totals.sales.toFixed(2)}</h3>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="col-md-4 mb-4">
-          <div class="card shadow-sm bg-white rounded-lg text-center border-light hover-card">
-            <div class="card-body p-4">
-              <h5 class="card-title text-gray-600 font-weight-bold">Total Profit (PKR)</h5>
-              <p class="price font-size-lg text-success">Rs ${totals.profit.toFixed(2)}</p>
+        <div class="col-md-4 mb-3">
+          <div class="card mp-stat h-100 mb-0 shadow-none">
+            <div class="card-body">
+              <div class="mp-stat-row">
+                <div class="mp-stat-icon green"><i class="fas fa-chart-line"></i></div>
+                <div>
+                  <p class="mp-stat-label">Total Profit (PKR)</p>
+                  <h3 class="mp-stat-value">Rs ${totals.profit.toFixed(2)}</h3>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="col-md-4 mb-4">
-          <div class="card shadow-sm bg-white rounded-lg text-center border-light hover-card">
-            <div class="card-body p-4">
-              <h5 class="card-title text-gray-600 font-weight-bold">Total Transactions</h5>
-              <p class="price font-size-lg text-info">${totals.orders}</p>
+        <div class="col-md-4 mb-3">
+          <div class="card mp-stat h-100 mb-0 shadow-none">
+            <div class="card-body">
+              <div class="mp-stat-row">
+                <div class="mp-stat-icon amber"><i class="fas fa-receipt"></i></div>
+                <div>
+                  <p class="mp-stat-label">Total Transactions</p>
+                  <h3 class="mp-stat-value">${totals.orders}</h3>
+                </div>
+              </div>
             </div>
           </div>
         </div>

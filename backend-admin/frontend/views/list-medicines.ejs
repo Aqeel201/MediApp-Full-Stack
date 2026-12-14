@@ -165,7 +165,7 @@
       <h3 class="text-center mb-4" style="font-size: 1.8rem; color: #555;">Browse by Category</h3>
       <div class="row justify-content-center">
         <!-- "All Medicines" Card -->
-        <div class="col-md-2 col-sm-4 mb-4">
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
           <a href="/admin/medicines?category=all&token=<%= token %>" 
              class="card category-card <%= (!selectedCategory || selectedCategory === 'all') && !medicineType ? 'active' : '' %>">
             <div class="card-body text-center">
@@ -176,7 +176,7 @@
         </div>
         <!-- Individual Category Cards -->
         <% categories.forEach(function(cat) { %>
-          <div class="col-md-2 col-sm-4 mb-4">
+          <div class="col-6 col-sm-4 col-md-2 mb-4">
             <a href="/admin/medicines?category=<%= cat.name %>&token=<%= token %>" 
                class="card category-card <%= selectedCategory === cat.name && !medicineType ? 'active' : '' %>">
               <div class="card-body text-center">
@@ -193,7 +193,7 @@
     <div id="typeContainer" style="display: <%= medicineType ? 'block' : 'none' %>;">
       <h3 class="text-center mb-4" style="font-size: 1.8rem; color: #555;">Browse by Medicine Type</h3>
       <div class="row justify-content-center">
-        <div class="col-md-2 col-sm-4 mb-4">
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
           <a href="/admin/medicines?medicineType=Tablet&token=<%= token %>" 
              class="card category-card <%= medicineType === 'Tablet' ? 'active' : '' %>">
             <div class="card-body text-center">
@@ -202,7 +202,7 @@
             </div>
           </a>
         </div>
-        <div class="col-md-2 col-sm-4 mb-4">
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
           <a href="/admin/medicines?medicineType=Capsule&token=<%= token %>" 
              class="card category-card <%= medicineType === 'Capsule' ? 'active' : '' %>">
             <div class="card-body text-center">
@@ -211,7 +211,7 @@
             </div>
           </a>
         </div>
-        <div class="col-md-2 col-sm-4 mb-4">
+        <div class="col-6 col-sm-4 col-md-2 mb-4">
           <a href="/admin/medicines?medicineType=Syrup&token=<%= token %>" 
              class="card category-card <%= medicineType === 'Syrup' ? 'active' : '' %>">
             <div class="card-body text-center">
