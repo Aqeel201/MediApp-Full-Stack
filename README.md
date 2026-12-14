@@ -8,7 +8,7 @@
 |---|---|
 | 🌐 **Website** | https://mediapp-website.vercel.app |
 | 🛠️ **Live demo admin panel** | https://mediapp-demo-admin.vercel.app/login.html (demo data only – credentials on request) |
-| 📱 **Android APK (v1.0.0)** | [Download MediApp-v1.0.0.apk](https://github.com/Aqeel201/MediApp-Full-Stack/releases/download/v1.0.0/MediApp-v1.0.0.apk) · [all releases](https://github.com/Aqeel201/MediApp-Full-Stack/releases) |
+| 📱 **Android APK (v1.0.1)** | [Download MediApp-v1.0.1.apk](https://github.com/Aqeel201/MediApp-Full-Stack/releases/download/v1.0.1/MediApp-v1.0.1.apk) · [latest release](https://github.com/Aqeel201/MediApp-Full-Stack/releases/latest) · Android 7.0+, 32-bit and 64-bit ARM phones |
 | 🎬 **Demo videos** | [Release v1.0.0 assets](https://github.com/Aqeel201/MediApp-Full-Stack/releases/tag/v1.0.0) · [videos folder](docs/videos) |
 
 ## What's inside
@@ -105,7 +105,9 @@ npx expo start              # press "a" for Android or scan the QR code with Exp
 ```
 
 The API base URLs are set in the screen files (search for `vercel.app`); point them to your own backend if you run one.
-Release APK: `npx expo prebuild --platform android` then `cd android && ./gradlew assembleRelease` (configure your own signing key).
+Release APK: `./scripts/build-apk.sh` (runs `expo prebuild` + `gradlew assembleRelease`, output in `mobile-app/dist/`). Builds armeabi-v7a + arm64-v8a. Release signing reads `MEDIAPP_STORE_FILE`, `MEDIAPP_STORE_PASSWORD`, `MEDIAPP_KEY_ALIAS`, `MEDIAPP_KEY_PASSWORD` from `~/.gradle/gradle.properties` (keystore kept outside the repo); without them the APK is debug-signed.
+
+**Installing the APK:** allow *Install unknown apps* for your browser/file manager, and if Play Protect warns, choose *More details → Install anyway*. If an older MediApp build is already on the phone (signed with a different key), uninstall it first.
 
 ### 3. Website
 

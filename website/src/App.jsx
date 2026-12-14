@@ -46,7 +46,8 @@ import adminProducts from './assets/demo-screens/admin-products.jpg';
 import adminMedicines from './assets/demo-screens/admin-medicines.jpg';
 
 const releaseBase = 'https://github.com/Aqeel201/MediApp-Full-Stack/releases/download/v1.0.0';
-const apkDownloadUrl = `${releaseBase}/MediApp-v1.0.0.apk`;
+// Always points at the newest GitHub release (APK is attached there).
+const apkDownloadUrl = 'https://github.com/Aqeel201/MediApp-Full-Stack/releases/latest';
 const mobileDemoUrl = `${releaseBase}/MediApp_Demo.mp4`;
 const adminDemoUrl = `${releaseBase}/Demo_AdminPanel_MediApp.mp4`;
 
